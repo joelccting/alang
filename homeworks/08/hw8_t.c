@@ -1,7 +1,9 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <time.h>
+#include <float.h>
 
-#define row 100
+#define row 100 
 #define col 1000
 
 struct timespec diff(struct timespec start, struct timespec end) {
@@ -20,8 +22,8 @@ struct timespec diff(struct timespec start, struct timespec end) {
 
 int main(void)
 {
-    int i, j;
-    float A[row][col], B[row][col], R[row][col];
+    int i, j, k;
+    float A[row][col], B[row][col], R[row], sum;
 
     // ====== Read input data.
     // open data.txt
@@ -34,14 +36,20 @@ int main(void)
     // Read vector A
     for (i = 0; i < row; i++) {
        for (j = 0; j < col; j++) {
-          fscanf(file, "%f", &A[i][j]);
+           if (1 != fscanf(file, "%f", &A[i][j])) {
+               perror("Fail fscanf");
+               return 1;
+           }
        }
     }
 
     // Read vector B
     for (i = 0; i < row; i++) {
        for (j = 0; j < col; j++) {
-          fscanf(file, "%f", &B[i][j]);
+           if (1 != fscanf(file, "%f", &B[i][j])) {
+               perror("Fail fscanf");
+               return 1;
+           } 
        }
     }
 
@@ -56,7 +64,17 @@ int main(void)
     // ====== Computation
     // Do your computation HERE.
 
-    for (i=0; i<1000000; i++) j++;
+    for (i = 0; i < row; i++) {
+        R[i] = FLT_MIN;
+        for (j = 0; j < row; j++) {
+            sum = 0.;
+            for (k = 0; k < col; k++) {
+                sum += A[i][k] * B[j][k];
+            }
+            if (sum > R[i]) 
+                    R[i] = sum;
+        }
+    }
 
     // ====== End of Computation
 
