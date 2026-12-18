@@ -2,9 +2,16 @@
 #include <stdlib.h>
 #include <time.h>
 #include <float.h>
+#include <string.h>
 
+//#define DEBUG (1)
+#if defined(DEBUG)
+#define row 4 
+#define col 4 
+#else
 #define row 100 
 #define col 1000
+#endif
 
 struct timespec diff(struct timespec start, struct timespec end) {
     struct timespec temp;
@@ -23,11 +30,15 @@ struct timespec diff(struct timespec start, struct timespec end) {
 int main(void)
 {
     int i, j, k;
-    float A[row][col], B[row][col], R[row], sum;
+    float A[row][col], B[row][col], R[row][col];
 
     // ====== Read input data.
+#if defined(DEBUG)
+    FILE *file = fopen("sample.txt", "r");
+#else
     // open data.txt
     FILE *file = fopen("data.txt", "r");
+#endif
     if (file == NULL) {
        perror("Cant open file");
        return 1;
@@ -56,7 +67,10 @@ int main(void)
     fclose(file);
     // ====== End of Read input data.
 
-    
+    // reset R[][]
+    for (i = 0; i < row; ++i)
+        for (j = 0; j < row; ++j)
+            R[i][j] = FLT_MIN;
 
     struct timespec time1, time2;
     clock_gettime(CLOCK_MONOTONIC, &time1);
@@ -65,17 +79,19 @@ int main(void)
     // Do your computation HERE.
 
     for (i = 0; i < row; i++) {
-        R[i] = FLT_MIN;
         for (j = 0; j < row; j++) {
-            sum = 0.;
             for (k = 0; k < col; k++) {
-                sum += A[i][k] * B[j][k];
+                R[i][j] += A[i][k] * B[j][k];
             }
-            if (sum > R[i]) 
-                    R[i] = sum;
         }
     }
-
+    
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < row; j++){
+            if (R[i][col - 1] < R[i][j]) 
+                R[i][col - 1] = R[i][j]; 
+        }
+    }
     // ====== End of Computation
 
     clock_gettime(CLOCK_MONOTONIC, &time2);
@@ -95,7 +111,7 @@ int main(void)
 
     // write the results to output.txt
     for (i = 0; i < row; i++) {
-       fprintf(file, "%f", R[i]);
+       fprintf(file, "%f", R[i][col - 1]);
 
        if (i != row - 1) {
           fprintf(file, "\n");
