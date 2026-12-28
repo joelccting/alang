@@ -30,7 +30,7 @@ struct timespec diff(struct timespec start, struct timespec end) {
 int main(void)
 {
     int i, j, k;
-    float A[row][col], B[row][col], R[row][col];
+    float A[row][col], B[row][col], R[row], sum;
 
     // ====== Read input data.
 #if defined(DEBUG)
@@ -69,8 +69,7 @@ int main(void)
 
     // reset R[][]
     for (i = 0; i < row; ++i)
-        for (j = 0; j < row; ++j)
-            R[i][j] = FLT_MIN;
+            R[i] = FLT_MIN;
 
     struct timespec time1, time2;
     clock_gettime(CLOCK_MONOTONIC, &time1);
@@ -80,18 +79,19 @@ int main(void)
 
     for (i = 0; i < row; i++) {
         for (j = 0; j < row; j++) {
+ 
+            sum = 0;
+ 
             for (k = 0; k < col; k++) {
-                R[i][j] += A[i][k] * B[j][k];
+                sum += A[i][k] * B[j][k];
+            }
+
+            if (R[i] < sum) { 
+                R[i] = sum; 
             }
         }
     }
     
-    for (i = 0; i < row; i++) {
-        for (j = 0; j < row; j++){
-            if (R[i][col - 1] < R[i][j]) 
-                R[i][col - 1] = R[i][j]; 
-        }
-    }
     // ====== End of Computation
 
     clock_gettime(CLOCK_MONOTONIC, &time2);
@@ -111,7 +111,7 @@ int main(void)
 
     // write the results to output.txt
     for (i = 0; i < row; i++) {
-       fprintf(file, "%f", R[i][col - 1]);
+       fprintf(file, "%f", R[i]);
 
        if (i != row - 1) {
           fprintf(file, "\n");
