@@ -3,7 +3,8 @@ CC = gcc
 #AS = as
 ARCH = -mavx2 
 #ASFLAGS = $(ARCH) -g 
-CFLAGS = $(ARCH) -g -Wall -O2 
+CFLAGS = $(ARCH) -g -Wall -O2  
+#CFLAGS = $(ARCH) -g -Wall -O2 -DDEBUG 
 LDFLAGS = $(ARCH) 
 
 SRCS = $(wildcard *.c)

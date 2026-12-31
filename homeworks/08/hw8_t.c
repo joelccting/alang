@@ -30,7 +30,8 @@ struct timespec diff(struct timespec start, struct timespec end) {
 int main(void)
 {
     int i, j, k;
-    float A[row][col], B[row][col], R[row][col];
+    float A[row][col], B[row][col];
+    double R[row][col];
 
     // ====== Read input data.
 #if defined(DEBUG)
