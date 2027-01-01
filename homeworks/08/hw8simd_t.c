@@ -82,7 +82,8 @@ int main(void)
 
    struct timespec time1, time2;
    clock_gettime(CLOCK_MONOTONIC, &time1);
-   
+  
+   const int K = col / 8;
    // ====== Computation
    // do SIMD add operation.
 
@@ -91,9 +92,9 @@ int main(void)
        for (j = 0; j < row; j++) {
             
            FX sum = _mm256_setzero_ps();
-           for (k = 0; k < col / 8; k++) {
-               iidx = i * (col / 8) + k;
-               jidx = j * (col / 8) + k;
+           for (k = 0; k < K; k++) {
+               iidx = i * K + k;
+               jidx = j * K + k;
                sum = _mm256_add_ps(sum,  _mm256_mul_ps(a_ptr[iidx], b_ptr[jidx]));
            }
 

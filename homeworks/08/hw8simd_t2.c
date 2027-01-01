@@ -82,7 +82,8 @@ int main(void)
 
    struct timespec time1, time2;
    clock_gettime(CLOCK_MONOTONIC, &time1);
-   
+
+    const int K = col / 8;
    // ====== Computation
    // do SIMD add operation.
 	for (i = 0; i < row; ++i) {

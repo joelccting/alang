@@ -7,7 +7,8 @@ CFLAGS = $(ARCH) -O2
 #CFLAGS = $(ARCH) -g -Wall -O2 -DDEBUG 
 LDFLAGS = $(ARCH) 
 
-SRCS = $(wildcard *.c)
+EXCLUDE = hw8simd_t2.c
+SRCS = $(filter-out $(EXCLUDE), $(wildcard *.c))
 OBJS = $(SRCS:.c=.o)
 TARGETS = $(SRCS:.c=.exe)
 
