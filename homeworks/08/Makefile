@@ -24,7 +24,7 @@ all:$(TARGETS)
 #	$(AS) $(ASFLAGS) $< -o $@ 
 
 clean:
-	rm -f $(TARGETS) $(OBJS)
+	rm -f *.o *.exe output* 
 
 .PHONY: all clean
 .SECONDARY: $(OBJS)

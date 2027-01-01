@@ -1,3 +1,6 @@
+/** compile with -O3 -march=native
+ * 若使用OpenMP再加 -fopenmp
+ */
 #include <immintrin.h>
 #include <mmintrin.h>
 #include <xmmintrin.h>
