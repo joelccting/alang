@@ -43,7 +43,7 @@ int main(void)
    // ====== Read input data.
    // open data.txt
 #if defined(DEBUG)
-   FILE *file = fopen("sample2.txt", "r");
+   FILE *file = fopen("sample_simd.txt", "r");
 #else
    FILE *file = fopen("data.txt", "r");
 #endif
@@ -124,7 +124,7 @@ int main(void)
 
     // ====== Output data.
     // open output.txt
-    file = fopen("output2.txt", "w");
+    file = fopen("output_simd.txt", "w");
     if (file == NULL) {
         perror("Cant open file");
         return 1;
